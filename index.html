@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CAFE SEOUL（カフェ ソウル）｜渋谷の韓国カフェ - ソウルの空気を、あなたの街へ</title>
+<meta name="description" content="CAFE SEOUL（カフェ ソウル）は東京都渋谷区にある韓国カフェ。ダルゴナラテやビンスなど本場ソウルのドリンク・スイーツを、くすみピンクに包まれたフォトジェニックな空間で。ソウルの空気を、あなたの街へ。">
+<meta name="robots" content="index, follow">
+
+<!-- OGP -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="CAFE SEOUL（カフェ ソウル）｜渋谷の韓国カフェ">
+<meta property="og:description" content="ソウルの空気を、あなたの街へ。くすみピンクに包まれた渋谷の韓国カフェ CAFE SEOUL。">
+<meta property="og:image" content="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=1200&q=80&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --color-bg:#FBF6F1;
+    --color-bg-alt:#F5EBE3;
+    --color-pink:#E9CBC9;
+    --color-pink-deep:#CBA09C;
+    --color-beige:#E6D7C6;
+    --color-text:#4A3F3C;
+    --color-text-soft:#9C8C86;
+    --color-white:#FFFFFF;
+    --font-en:'Cormorant Garamond', serif;
+    --font-jp:'Noto Serif JP', serif;
+    --header-h:78px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-h);}
+  body{
+    font-family:var(--font-jp);
+    color:var(--color-text);
+    background:var(--color-bg);
+    line-height:1.9;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  button{font-family:inherit;}
+
+  .en{font-family:var(--font-en);}
+
+  /* ===== Fade-in on scroll ===== */
+  .fade-in{
+    opacity:0;
+    transform:translateY(32px);
+    transition:opacity 0.9s cubic-bezier(.25,.1,.25,1), transform 0.9s cubic-bezier(.25,.1,.25,1);
+  }
+  .fade-in.visible{opacity:1;transform:translateY(0);}
+  .menu-grid .fade-in:nth-child(2),.gallery-grid .fade-in:nth-child(2),.insta-grid .fade-in:nth-child(2){transition-delay:.1s;}
+  .menu-grid .fade-in:nth-child(3),.gallery-grid .fade-in:nth-child(3),.insta-grid .fade-in:nth-child(3){transition-delay:.2s;}
+  .menu-grid .fade-in:nth-child(4),.insta-grid .fade-in:nth-child(4){transition-delay:.3s;}
+  .insta-grid .fade-in:nth-child(5){transition-delay:.4s;}
+  .insta-grid .fade-in:nth-child(6){transition-delay:.5s;}
+
+  /* ===== Header / Nav ===== */
+  .header{
+    position:fixed;top:0;left:0;width:100%;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:24px 6%;
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+    background:transparent;
+  }
+  .header.scrolled{
+    background:rgba(251,246,241,.92);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 2px 24px rgba(74,63,60,.06);
+    padding:16px 6%;
+  }
+  .logo{
+    font-family:var(--font-en);
+    font-size:1.7rem;
+    font-weight:600;
+    letter-spacing:.18em;
+    color:#fff;
+    transition:color .4s ease;
+    text-shadow:0 1px 12px rgba(0,0,0,.15);
+  }
+  .header.scrolled .logo{color:var(--color-pink-deep);text-shadow:none;}
+
+  .nav-links{
+    display:flex;gap:2.6rem;align-items:center;
+  }
+  .nav-links a{
+    font-family:var(--font-en);
+    font-size:.95rem;font-weight:500;
+    letter-spacing:.18em;
+    color:#fff;
+    position:relative;
+    padding-bottom:4px;
+    transition:color .4s ease;
+    text-shadow:0 1px 8px rgba(0,0,0,.15);
+  }
+  .header.scrolled .nav-links a{color:var(--color-text);text-shadow:none;}
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;
+    width:0;height:1px;background:currentColor;
+    transition:width .35s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+
+  .hamburger{
+    display:none;flex-direction:column;gap:5px;
+    cursor:pointer;z-index:1100;padding:6px;
+  }
+  .hamburger span{
+    display:block;width:26px;height:2px;background:#fff;
+    transition:all .35s ease;
+    box-shadow:0 1px 6px rgba(0,0,0,.15);
+  }
+  .header.scrolled .hamburger span{background:var(--color-text);box-shadow:none;}
+  .hamburger.active span{background:var(--color-text) !important;box-shadow:none;}
+  .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .hamburger.active span:nth-child(2){opacity:0;}
+  .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* ===== Hero ===== */
+  .hero{
+    height:100vh;min-height:560px;position:relative;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:url('https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=1920&q=80&auto=format&fit=crop') center/cover no-repeat;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(40,28,28,.35) 0%, rgba(40,28,28,.45) 60%, rgba(40,28,28,.6) 100%);
+  }
+  .hero-content{position:relative;z-index:2;color:#fff;padding:0 24px;}
+  .hero-eyebrow{
+    font-family:var(--font-en);font-size:.85rem;letter-spacing:.5em;
+    text-transform:uppercase;opacity:.85;margin-bottom:1.4rem;
+  }
+  .hero-title-en{
+    font-family:var(--font-en);font-weight:500;
+    font-size:clamp(2.6rem, 9vw, 5.5rem);
+    letter-spacing:.16em;line-height:1.1;margin-bottom:1.2rem;
+  }
+  .hero-title-jp{
+    font-size:clamp(1.15rem, 3.6vw, 1.7rem);
+    font-weight:500;letter-spacing:.22em;
+    margin-bottom:2.6rem;
+  }
+  .hero-sub{
+    font-family:var(--font-en);font-size:.85rem;
+    letter-spacing:.35em;opacity:.8;text-transform:uppercase;
+  }
+  .scroll-indicator{
+    position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+    z-index:2;color:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;
+    animation:bounce 2.6s ease-in-out infinite;
+  }
+  .scroll-indicator span{
+    font-family:var(--font-en);font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;opacity:.85;
+  }
+  .scroll-indicator .line{width:1px;height:42px;background:rgba(255,255,255,.6);}
+  @keyframes bounce{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,10px);}
+  }
+
+  /* ===== Section common ===== */
+  .section{padding:110px 6%;max-width:1240px;margin:0 auto;position:relative;}
+  .section-alt{background:var(--color-bg-alt);}
+  .section-alt-inner{padding:110px 6%;max-width:1240px;margin:0 auto;position:relative;}
+  .section-head{text-align:center;margin-bottom:4rem;}
+  .section-eyebrow{
+    font-family:var(--font-en);font-size:.8rem;letter-spacing:.5em;
+    text-transform:uppercase;color:var(--color-pink-deep);margin-bottom:.8rem;
+  }
+  .section-title{
+    font-family:var(--font-en);font-weight:500;
+    font-size:clamp(2.2rem, 6vw, 3.2rem);letter-spacing:.18em;
+  }
+  .section-title-jp{
+    margin-top:.6rem;font-size:.95rem;letter-spacing:.4em;color:var(--color-text-soft);
+  }
+
+  /* decorative blobs */
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;pointer-events:none;}
+  .blob-pink{background:var(--color-pink);}
+  .blob-beige{background:var(--color-beige);}
+
+  /* ===== Concept ===== */
+  .concept-grid{
+    display:grid;grid-template-columns:1fr 1.1fr;gap:4.5rem;align-items:center;
+    position:relative;z-index:1;
+  }
+  .concept-img{
+    border-radius:12px;overflow:hidden;aspect-ratio:4/5;
+    box-shadow:0 24px 48px -20px rgba(74,63,60,.35);
+  }
+  .concept-img img{width:100%;height:100%;object-fit:cover;}
+  .concept-text h3{
+    font-family:var(--font-en);font-size:clamp(1.6rem,3vw,2.1rem);
+    letter-spacing:.12em;margin-bottom:1.6rem;color:var(--color-pink-deep);font-weight:500;
+  }
+  .concept-text p{margin-bottom:1.3rem;font-size:.98rem;color:var(--color-text);}
+  .concept-features{
+    display:flex;gap:1.2rem;margin-top:2.4rem;flex-wrap:wrap;
+  }
+  .concept-feature{
+    flex:1;min-width:130px;text-align:center;padding:1.4rem 1rem;
+    background:var(--color-white);border-radius:10px;
+    box-shadow:0 8px 28px -16px rgba(74,63,60,.25);
+  }
+  .concept-feature .num{font-family:var(--font-en);font-size:1.6rem;color:var(--color-pink-deep);display:block;margin-bottom:.4rem;}
+  .concept-feature p{margin:0;font-size:.82rem;letter-spacing:.05em;color:var(--color-text-soft);}
+
+  /* ===== Menu ===== */
+  .menu-tabs{
+    display:flex;justify-content:center;gap:1rem;margin-bottom:3.5rem;flex-wrap:wrap;position:relative;z-index:1;
+  }
+  .tab-btn{
+    font-family:var(--font-en);letter-spacing:.28em;font-size:.85rem;font-weight:600;
+    padding:13px 38px;border:1px solid var(--color-pink-deep);border-radius:40px;
+    background:transparent;color:var(--color-text);cursor:pointer;
+    transition:background .3s ease, color .3s ease;
+  }
+  .tab-btn.active,.tab-btn:hover{background:var(--color-pink-deep);color:#fff;}
+
+  .menu-content{display:none;}
+  .menu-content.active{display:block;animation:fadeInTab .6s ease;}
+  @keyframes fadeInTab{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+  .menu-grid{
+    display:grid;grid-template-columns:repeat(auto-fit, minmax(230px,1fr));gap:2.2rem;
+  }
+  .menu-item{
+    background:var(--color-white);border-radius:14px;overflow:hidden;
+    box-shadow:0 10px 30px -18px rgba(74,63,60,.3);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .menu-item:hover{transform:translateY(-8px);box-shadow:0 18px 40px -18px rgba(74,63,60,.4);}
+  .menu-item-img{aspect-ratio:4/3;overflow:hidden;}
+  .menu-item-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .menu-item:hover .menu-item-img img{transform:scale(1.08);}
+  .menu-item-info{padding:1.3rem 1.5rem 1.5rem;}
+  .menu-item-info h4{font-size:1.05rem;font-weight:600;letter-spacing:.04em;}
+  .menu-item-info .item-en{
+    display:block;font-family:var(--font-en);font-size:.78rem;letter-spacing:.14em;
+    color:var(--color-text-soft);margin-top:.25rem;text-transform:uppercase;
+  }
+  .menu-item-info .price{
+    display:block;margin-top:.7rem;font-family:var(--font-en);font-size:1.3rem;
+    font-weight:600;letter-spacing:.05em;color:var(--color-pink-deep);
+  }
+
+  /* ===== Gallery ===== */
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;position:relative;z-index:1;}
+  .gallery-item{aspect-ratio:1/1;overflow:hidden;border-radius:10px;box-shadow:0 10px 30px -18px rgba(74,63,60,.3);}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease;}
+  .gallery-item:hover img{transform:scale(1.12);}
+
+  /* ===== Access ===== */
+  .access-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:3.5rem;position:relative;z-index:1;}
+  .access-map{border-radius:12px;overflow:hidden;box-shadow:0 16px 40px -20px rgba(74,63,60,.35);min-height:380px;}
+  .access-map iframe{width:100%;height:100%;min-height:380px;border:0;display:block;filter:saturate(.75) sepia(8%);}
+  .access-info{
+    background:var(--color-white);border-radius:12px;padding:2.6rem 2.2rem;
+    box-shadow:0 16px 40px -20px rgba(74,63,60,.25);
+  }
+  .access-info dl{display:grid;grid-template-columns:auto 1fr;gap:1.2rem 1.4rem;}
+  .access-info dt{
+    font-family:var(--font-en);font-size:.78rem;letter-spacing:.2em;
+    color:var(--color-pink-deep);font-weight:600;white-space:nowrap;padding-top:.15rem;
+  }
+  .access-info dd{font-size:.95rem;}
+  .access-info hr{border:none;border-top:1px solid var(--color-bg-alt);grid-column:1/-1;margin:.2rem 0;}
+  .access-note{
+    margin-top:1.8rem;padding-top:1.6rem;border-top:1px solid var(--color-bg-alt);
+    font-size:.82rem;color:var(--color-text-soft);letter-spacing:.04em;line-height:1.9;
+  }
+
+  /* ===== Instagram ===== */
+  .insta-handle{
+    display:block;text-align:center;font-family:var(--font-en);
+    font-size:1.1rem;letter-spacing:.2em;color:var(--color-pink-deep);
+    margin:-2.6rem auto 3rem;font-weight:600;
+  }
+  .insta-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:2.8rem;position:relative;z-index:1;
+  }
+  @media(min-width:768px){.insta-grid{grid-template-columns:repeat(6,1fr);}}
+  .insta-item{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:8px;display:block;}
+  .insta-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .insta-overlay{
+    position:absolute;inset:0;background:rgba(74,63,60,.35);
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    opacity:0;transition:opacity .35s ease;
+  }
+  .insta-item:hover .insta-overlay{opacity:1;}
+  .insta-item:hover img{transform:scale(1.1);}
+  .insta-follow-wrap{text-align:center;position:relative;z-index:1;}
+  .insta-follow-btn{
+    display:inline-flex;align-items:center;gap:.6rem;
+    padding:15px 42px;border:1px solid var(--color-pink-deep);border-radius:40px;
+    font-family:var(--font-en);letter-spacing:.24em;font-size:.85rem;font-weight:600;
+    transition:background .3s ease, color .3s ease;
+  }
+  .insta-follow-btn:hover{background:var(--color-pink-deep);color:#fff;}
+
+  /* ===== Footer ===== */
+  .footer{background:#3E3331;color:#F2E7E1;padding:70px 6% 30px;text-align:center;}
+  .footer-logo{font-family:var(--font-en);font-size:1.8rem;letter-spacing:.2em;font-weight:600;margin-bottom:.8rem;}
+  .footer-tagline{font-size:.9rem;letter-spacing:.3em;color:#CBB6AF;margin-bottom:2rem;}
+  .footer-social{display:flex;justify-content:center;margin-bottom:2.2rem;}
+  .footer-social a{
+    width:42px;height:42px;border:1px solid #6B5C58;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .3s ease, border-color .3s ease;
+  }
+  .footer-social a:hover{background:var(--color-pink-deep);border-color:var(--color-pink-deep);}
+  .footer-nav{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:1.8rem;
+    margin-bottom:2.4rem;font-family:var(--font-en);font-size:.8rem;letter-spacing:.2em;
+  }
+  .footer-nav a{color:#D9C7C1;transition:color .3s ease;}
+  .footer-nav a:hover{color:#fff;}
+  .footer-bottom{
+    border-top:1px solid #5A4D49;padding-top:1.8rem;font-size:.75rem;
+    letter-spacing:.05em;color:#A8958F;line-height:1.9;
+  }
+
+  /* ===== Mobile ===== */
+  @media(max-width:860px){
+    .concept-grid,.access-grid{grid-template-columns:1fr;gap:2.5rem;}
+    .concept-img{aspect-ratio:16/10;}
+    .access-map{min-height:300px;}
+    .access-map iframe{min-height:300px;}
+  }
+
+  @media(max-width:768px){
+    .hamburger{display:flex;}
+    .nav-links{
+      position:fixed;top:0;right:-100%;width:72%;max-width:320px;height:100vh;
+      background:var(--color-bg);flex-direction:column;justify-content:center;
+      align-items:flex-start;gap:2.4rem;padding:0 3rem;
+      transition:right .45s cubic-bezier(.4,0,.2,1);
+      box-shadow:-10px 0 40px rgba(0,0,0,.08);z-index:1050;
+    }
+    .nav-links.active{right:0;}
+    .nav-links a{color:var(--color-text) !important;text-shadow:none !important;font-size:1.05rem;}
+    .section,.section-alt-inner{padding:80px 6%;}
+    .insta-handle{margin-top:-2rem;}
+  }
+
+  @media(max-width:540px){
+    .gallery-grid{gap:.6rem;}
+    .insta-grid{gap:.6rem;}
+    .access-info{padding:2rem 1.4rem;}
+    .access-info dl{grid-template-columns:1fr;gap:.2rem 0;}
+    .access-info dt{margin-top:1rem;}
+    .access-info dt:first-child{margin-top:0;}
+    .access-info hr{display:none;}
+    .concept-features{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header / Navigation ===== -->
+<header class="header" id="siteHeader">
+  <a href="#hero" class="logo">CAFE SEOUL</a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#hero">HOME</a>
+    <a href="#concept">CONCEPT</a>
+    <a href="#menu">MENU</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#access">ACCESS</a>
+    <a href="#instagram">INSTAGRAM</a>
+  </nav>
+  <div class="hamburger" id="hamburger" aria-label="メニューを開く" role="button" tabindex="0">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow en">Korean Cafe in Shibuya</p>
+    <h1 class="hero-title-en en">CAFE SEOUL</h1>
+    <p class="hero-title-jp">ソウルの空気を、あなたの街へ</p>
+    <p class="hero-sub en">Tokyo · Shibuya</p>
+  </div>
+  <div class="scroll-indicator">
+    <span class="en">Scroll</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ===== Concept ===== -->
+<section class="section" id="concept">
+  <div class="blob blob-pink" style="width:380px;height:380px;top:-80px;right:-120px;"></div>
+  <div class="section-head fade-in">
+    <p class="section-eyebrow en">Concept</p>
+    <h2 class="section-title en">CONCEPT</h2>
+    <p class="section-title-jp">コンセプト</p>
+  </div>
+  <div class="concept-grid">
+    <div class="concept-img fade-in">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80&auto=format&fit=crop" alt="CAFE SEOUL の落ち着いた店内の様子" loading="lazy">
+    </div>
+    <div class="concept-text fade-in">
+      <h3 class="en">Seoul, in Shibuya.</h3>
+      <p>CAFE SEOULは、ソウルのカフェカルチャーが持つ"心地よさ"を、そのまま渋谷へ届ける韓国カフェです。</p>
+      <p>くすみピンクとベージュに包まれた店内には、思わず写真におさめたくなる小さな景色がいたるところに。窓辺の席でゆっくりと流れる時間も、CAFE SEOULらしい過ごし方のひとつです。</p>
+      <p>定番のダルゴナラテから、本場の味を再現したビンスまで。こだわりのメニューとともに、ソウルのカフェにいるような穏やかなひとときをお楽しみください。</p>
+      <div class="concept-features">
+        <div class="concept-feature">
+          <span class="num en">01</span>
+          <p>厳選した豆と<br>韓国産の茶葉</p>
+        </div>
+        <div class="concept-feature">
+          <span class="num en">02</span>
+          <p>フォトジェニックな<br>くすみカラー空間</p>
+        </div>
+        <div class="concept-feature">
+          <span class="num en">03</span>
+          <p>ソウル仕込みの<br>本格レシピ</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Menu ===== -->
+<section class="section-alt" id="menu">
+  <div class="section-alt-inner">
+    <div class="blob blob-beige" style="width:420px;height:420px;bottom:-140px;left:-140px;"></div>
+    <div class="section-head fade-in">
+      <p class="section-eyebrow en">Menu</p>
+      <h2 class="section-title en">MENU</h2>
+      <p class="section-title-jp">メニュー</p>
+    </div>
+
+    <div class="menu-tabs fade-in">
+      <button class="tab-btn active" data-tab="drink">DRINK</button>
+      <button class="tab-btn" data-tab="food">FOOD</button>
+      <button class="tab-btn" data-tab="dessert">DESSERT</button>
+    </div>
+
+    <!-- DRINK -->
+    <div class="menu-content active" id="drink">
+      <div class="menu-grid">
+        <div class="menu-item fade-in">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80&auto=format&fit=crop" alt="ダルゴナラテ" loading="lazy"></div>
+          <div class="menu-item-info">
+            <h4>ダルゴナラテ<span class="item-en en">Dalgona Latte</span></h4>
+            <span class="price en">¥680</span>
+          </div>
+        </div>
+        <div class="menu-item fade-in">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=600&q=80&auto=format&fit=crop" alt="いちごラテ" loading="lazy"></div>
+          <div class="menu-item-info">
+            <h4>いちごラテ<span class="item-en en">Strawberry Latte</span></h4>
+            <span class="price en">¥720</span>
+          </div>
+        </div>
+        <div class="menu-item fade-in">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1558857563-b371033873b8?w=600&q=80&auto=format&fit=crop" alt="黒糖タピオカミルクティー" loading="lazy"></div>
+          <div class="menu-item-info">
+            <h4>黒糖タピオカミルクティー<span class="item-en en">Brown Sugar Boba Milk Tea</span></h4>
+            <span class="price en">¥750</span>
+          </div>
+        </div>
+        <div class="menu-item fade-in">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=600&q=80&auto=format&fit=crop" alt="抹茶ラテ" loading="lazy"></div>
+          <div class="menu-item-info">
+            <h4>抹茶ラテ<span class="item-en en">Matcha Latte</span></h4>
+            <span class="price en">¥680</span>
+          </div>
+        </div>
+        <div class="menu-item fade-in">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=80&auto=format&fit=crop" alt="ソウルレモネード" loading="lazy"></div>
+          <div class="menu-item-info">
+            <h4>ソウルレモネード<span class="item-en en">Seoul Lemonade</span></h4>
+            <span class="price en">¥650</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOD -->
+    <div class="menu-content" id="food">
+      <div class="menu-grid">
+        <div class="menu-item fade-in">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1528736235302-52922df5c122?w=600&q=80&auto=format&fit=crop" alt="チーズトースト" loading="lazy"></div>
+          <div class="menu-item-info">
+            <h4>チーズトースト<span class="item-en en">Cheese Toast</span></h4>
+            <span class="price en">¥580</span>
+          </div>
+        </div>
+        <div class="menu-item fade-in">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&q=80&auto=format&fit=crop" alt="エッグサンド" loading="lazy"></div>
+          <div class="menu-item-info">
+            <h4>エッグサンド<span class="item-en en">Egg Sandwich</span></h4>
+            <span class="price en">¥650</span>
+          </div>
+        </div>
+        <div class="menu-item fade-in">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1606471191009-63994c53433b?w=600&q=80&auto=format&fit=crop" alt="韓国風ホットク" loading="lazy"></div>
+          <div class="menu-item-info">
+            <h4>韓国風ホットク<span class="item-en en">Korean Hotteok</span></h4>
+            <span class="price en">¥480</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERT -->
+    <div class="menu-content" id="dessert">
+      <div class="menu-grid">
+        <div class="menu-item fade-in">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=600&q=80&auto=format&fit=crop" alt="ビンス（かき氷）" loading="lazy"></div>
+          <div class="menu-item-info">
+            <h4>ビンス（かき氷）<span class="item-en en">Bingsu</span></h4>
+            <span class="price en">¥980</span>
+          </div>
+        </div>
+        <div class="menu-item fade-in">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600&q=80&auto=format&fit=crop" alt="チーズケーキ" loading="lazy"></div>
+          <div class="menu-item-info">
+            <h4>チーズケーキ<span class="item-en en">Cheesecake</span></h4>
+            <span class="price en">¥620</span>
+          </div>
+        </div>
+        <div class="menu-item fade-in">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?w=600&q=80&auto=format&fit=crop" alt="ソフトクリーム" loading="lazy"></div>
+          <div class="menu-item-info">
+            <h4>ソフトクリーム<span class="item-en en">Soft Cream</span></h4>
+            <span class="price en">¥450</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Gallery ===== -->
+<section class="section" id="gallery">
+  <div class="section-head fade-in">
+    <p class="section-eyebrow en">Gallery</p>
+    <h2 class="section-title en">GALLERY</h2>
+    <p class="section-title-jp">フォトギャラリー</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item fade-in">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&q=80&auto=format&fit=crop" alt="ラテアートのドリンク" loading="lazy">
+    </div>
+    <div class="gallery-item fade-in">
+      <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=700&q=80&auto=format&fit=crop" alt="アイスドリンク" loading="lazy">
+    </div>
+    <div class="gallery-item fade-in">
+      <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=700&q=80&auto=format&fit=crop" alt="店内で楽しむドリンクタイム" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ===== Access ===== -->
+<section class="section-alt" id="access">
+  <div class="section-alt-inner">
+    <div class="section-head fade-in">
+      <p class="section-eyebrow en">Access</p>
+      <h2 class="section-title en">ACCESS</h2>
+      <p class="section-title-jp">アクセス・店舗情報</p>
+    </div>
+    <div class="access-grid">
+      <div class="access-map fade-in">
+        <iframe
+          src="https://www.google.com/maps?q=Shibuya,Tokyo,Japan&output=embed"
+          width="100%" height="100%" style="border:0;"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="CAFE SEOUL 周辺地図（渋谷）"></iframe>
+      </div>
+      <div class="access-info fade-in">
+        <dl>
+          <dt class="en">Name</dt>
+          <dd>CAFE SEOUL（カフェ ソウル）</dd>
+          <hr>
+          <dt class="en">Address</dt>
+          <dd>東京都渋谷区神宮前1-2-3<br>SOUL TERRACE 2F（架空の住所です）</dd>
+          <hr>
+          <dt class="en">Hours</dt>
+          <dd>10:00 - 21:00（L.O. 20:30）</dd>
+          <hr>
+          <dt class="en">Closed</dt>
+          <dd>火曜日</dd>
+          <hr>
+          <dt class="en">Instagram</dt>
+          <dd><a href="https://www.instagram.com/cafe.seoul_tokyo/" target="_blank" rel="noopener noreferrer">@cafe.seoul_tokyo</a></dd>
+        </dl>
+        <p class="access-note">※本サイトはWeb制作ポートフォリオ用のデモサイトです。掲載されている店舗情報・住所・メニュー内容はすべて架空のものです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Instagram ===== -->
+<section class="section" id="instagram">
+  <div class="section-head fade-in">
+    <p class="section-eyebrow en">Instagram</p>
+    <h2 class="section-title en">INSTAGRAM</h2>
+    <p class="section-title-jp">最新の投稿はこちらから</p>
+  </div>
+  <p class="insta-handle fade-in en">@cafe.seoul_tokyo</p>
+  <div class="insta-grid">
+    <a class="insta-item fade-in" href="https://www.instagram.com/cafe.seoul_tokyo/" target="_blank" rel="noopener noreferrer">
+      <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=500&q=80&auto=format&fit=crop" alt="CAFE SEOULのInstagram投稿1" loading="lazy">
+      <span class="insta-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
+    </a>
+    <a class="insta-item fade-in" href="https://www.instagram.com/cafe.seoul_tokyo/" target="_blank" rel="noopener noreferrer">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80&auto=format&fit=crop" alt="CAFE SEOULのInstagram投稿2" loading="lazy">
+      <span class="insta-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
+    </a>
+    <a class="insta-item fade-in" href="https://www.instagram.com/cafe.seoul_tokyo/" target="_blank" rel="noopener noreferrer">
+      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80&auto=format&fit=crop" alt="CAFE SEOULのInstagram投稿3" loading="lazy">
+      <span class="insta-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
+    </a>
+    <a class="insta-item fade-in" href="https://www.instagram.com/cafe.seoul_tokyo/" target="_blank" rel="noopener noreferrer">
+      <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=500&q=80&auto=format&fit=crop" alt="CAFE SEOULのInstagram投稿4" loading="lazy">
+      <span class="insta-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
+    </a>
+    <a class="insta-item fade-in" href="https://www.instagram.com/cafe.seoul_tokyo/" target="_blank" rel="noopener noreferrer">
+      <img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=500&q=80&auto=format&fit=crop" alt="CAFE SEOULのInstagram投稿5" loading="lazy">
+      <span class="insta-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
+    </a>
+    <a class="insta-item fade-in" href="https://www.instagram.com/cafe.seoul_tokyo/" target="_blank" rel="noopener noreferrer">
+      <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500&q=80&auto=format&fit=crop" alt="CAFE SEOULのInstagram投稿6" loading="lazy">
+      <span class="insta-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
+    </a>
+  </div>
+  <div class="insta-follow-wrap fade-in">
+    <a class="insta-follow-btn en" href="https://www.instagram.com/cafe.seoul_tokyo/" target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      Follow @cafe.seoul_tokyo
+    </a>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <p class="footer-logo en">CAFE SEOUL</p>
+  <p class="footer-tagline">ソウルの空気を、あなたの街へ</p>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/cafe.seoul_tokyo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+  </div>
+  <nav class="footer-nav">
+    <a href="#hero">HOME</a>
+    <a href="#concept">CONCEPT</a>
+    <a href="#menu">MENU</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#access">ACCESS</a>
+    <a href="#instagram">INSTAGRAM</a>
+  </nav>
+  <div class="footer-bottom">
+    <p>&copy; 2026 CAFE SEOUL. All Rights Reserved.</p>
+    <p>※本サイトはWeb制作ポートフォリオ用の架空デモサイトです。</p>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+
+  // Mobile nav toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  const toggleNav = () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  };
+  hamburger.addEventListener('click', toggleNav);
+  hamburger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleNav(); }
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+
+  // Menu tab switching
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const menuContents = document.querySelectorAll('.menu-content');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      menuContents.forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Scroll fade-in animation
+  const faders = document.querySelectorAll('.fade-in');
+  const appearOnScroll = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  faders.forEach(el => appearOnScroll.observe(el));
+</script>
+</body>
+</html>
